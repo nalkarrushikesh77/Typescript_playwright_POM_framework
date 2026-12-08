@@ -3,13 +3,24 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "clean": "rm -rf allure-results allure-report playwright-report test-results",
+    "pretest": "npm run clean",
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "report:html": "npx playwright show-report",
+    "allure:generate": "npx allure generate ./allure-results -o ./allure-report --clean",
+    "allure:open": "npx allure open allure-report",
+    "allure:serve": "npx allure serve allure-results"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@playwright/test": "^1.48.0",
-    "@types/node": "^26.4.1"
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.4.1",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0"
   }
 }
