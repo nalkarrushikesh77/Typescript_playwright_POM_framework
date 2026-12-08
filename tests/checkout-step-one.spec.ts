@@ -14,13 +14,13 @@ test.describe("SauceDemo Checkout Step One Tests", () => {
     checkoutStepOnePage = new CheckoutStepOnePage(page);
 
     // Setup: Navigate through Login -> Inventory -> Add Item -> Cart -> Checkout
-    await page.goto("https://www.saucedemo.com/");
+    await page.goto("/");
     await loginPage.performLogin("standard_user", "secret_sauce");
     await inventoryPage.addItemToCartByName("Sauce Labs Backpack");
     await inventoryPage.goToCart();
     await cartPage.clickCheckout();
 
-    await expect(page).toHaveURL("https://www.saucedemo.com/checkout-step-one.html");
+    await expect(page).toHaveURL("/checkout-step-one.html");
   });
 
   test("Verify submitting form with valid info redirects to Overview (Step Two)", async ({ page }) => {
@@ -28,7 +28,7 @@ test.describe("SauceDemo Checkout Step One Tests", () => {
     await checkoutStepOnePage.clickContinue();
 
     // Assert redirection to Step Two
-    await expect(page).toHaveURL("https://www.saucedemo.com/checkout-step-two.html");
+    await expect(page).toHaveURL("/checkout-step-two.html");
   });
 
   test("Verify error message appears when submitting empty form", async () => {

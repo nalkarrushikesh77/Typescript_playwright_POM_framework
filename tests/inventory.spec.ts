@@ -10,9 +10,9 @@ test.describe("SauceDemo Inventory Page Tests", () => {
     const loginPage = new LoginPage(page);
     inventoryPage = new InventoryPage(page);
 
-    await page.goto("https://www.saucedemo.com/");
+    await page.goto("/");
     await loginPage.performLogin("standard_user", "secret_sauce");
-    await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
+    await expect(page).toHaveURL("/inventory.html");
   });
 
   test("Verify inventory page container is visible and displays 6 items", async () => {
@@ -50,6 +50,6 @@ test.describe("SauceDemo Inventory Page Tests", () => {
 
   test("Verify navigating to the shopping cart page", async ({ page }) => {
     await inventoryPage.goToCart();
-    await expect(page).toHaveURL("https://www.saucedemo.com/cart.html");
+    await expect(page).toHaveURL("/cart.html");
   });
 });

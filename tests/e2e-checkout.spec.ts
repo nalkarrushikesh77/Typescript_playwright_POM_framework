@@ -17,14 +17,14 @@ test.describe("SauceDemo End-to-End Checkout Workflow", () => {
     const checkoutCompletePage = new CheckoutCompletePage(page);
 
     // Step 1: Login
-    await page.goto("https://www.saucedemo.com/");
+    await page.goto("/");
     await loginPage.performLogin("standard_user", "secret_sauce");
-    await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
+    await expect(page).toHaveURL("/inventory.html");
 
     // Step 2: Select item & navigate to cart
     await inventoryPage.addItemToCartByName("Sauce Labs Backpack");
     await inventoryPage.goToCart();
-    await expect(page).toHaveURL("https://www.saucedemo.com/cart.html");
+    await expect(page).toHaveURL("/cart.html");
 
     // Step 3: Verify item in cart & click Checkout
     await cartPage.verifyCartPageLoaded();
@@ -33,12 +33,12 @@ test.describe("SauceDemo End-to-End Checkout Workflow", () => {
     await cartPage.clickCheckout();
 
     // Step 4: Fill step-one customer form
-    await expect(page).toHaveURL("https://www.saucedemo.com/checkout-step-one.html");
+    await expect(page).toHaveURL("/checkout-step-one.html");
     await checkoutStepOnePage.fillCheckoutInformation("John", "Doe", "411001");
     await checkoutStepOnePage.clickContinue();
 
     // Step 5: Verify overview calculations & finish order
-    await expect(page).toHaveURL("https://www.saucedemo.com/checkout-step-two.html");
+    await expect(page).toHaveURL("/checkout-step-two.html");
     const subtotal = await checkoutStepTwoPage.getSubtotal();
     const tax = await checkoutStepTwoPage.getTax();
     const total = await checkoutStepTwoPage.getTotal();
@@ -46,11 +46,11 @@ test.describe("SauceDemo End-to-End Checkout Workflow", () => {
     await checkoutStepTwoPage.clickFinish();
 
     // Step 6: Validate successful order confirmation
-    await expect(page).toHaveURL("https://www.saucedemo.com/checkout-complete.html");
+    await expect(page).toHaveURL("/checkout-complete.html");
     await checkoutCompletePage.verifyOrderSuccess();
 
     // Step 7: Return to home inventory screen
     await checkoutCompletePage.clickBackHome();
-    await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
+    await expect(page).toHaveURL("/inventory.html");
   });
 });

@@ -13,7 +13,7 @@ test.describe("SauceDemo Cart Page Tests", () => {
     cartPage = new CartPage(page);
 
     // Login and navigate to inventory
-    await page.goto("https://www.saucedemo.com/");
+    await page.goto("/");
     await loginPage.performLogin("standard_user", "secret_sauce");
 
     // Add an item and navigate to cart
@@ -22,7 +22,7 @@ test.describe("SauceDemo Cart Page Tests", () => {
   });
 
   test("Verify cart page loads with added item", async ({ page }) => {
-    await expect(page).toHaveURL("https://www.saucedemo.com/cart.html");
+    await expect(page).toHaveURL("/cart.html");
     await cartPage.verifyCartPageLoaded();
     await cartPage.verifyItemInCart("Sauce Labs Backpack");
     const count = await cartPage.getCartItemCount();
@@ -38,6 +38,6 @@ test.describe("SauceDemo Cart Page Tests", () => {
 
   test("Verify clicking checkout redirects to step one page", async ({ page }) => {
     await cartPage.clickCheckout();
-    await expect(page).toHaveURL("https://www.saucedemo.com/checkout-step-one.html");
+    await expect(page).toHaveURL("/checkout-step-one.html");
   });
 });

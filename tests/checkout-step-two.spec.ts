@@ -17,7 +17,7 @@ test.describe("SauceDemo Checkout Step Two Tests", () => {
     checkoutStepTwoPage = new CheckoutStepTwoPage(page);
 
     // E2E Pre-condition setup
-    await page.goto("https://www.saucedemo.com/");
+    await page.goto("/");
     await loginPage.performLogin("standard_user", "secret_sauce");
     await inventoryPage.addItemToCartByName("Sauce Labs Backpack");
     await inventoryPage.goToCart();
@@ -25,7 +25,7 @@ test.describe("SauceDemo Checkout Step Two Tests", () => {
     await checkoutStepOnePage.fillCheckoutInformation("John", "Doe", "411001");
     await checkoutStepOnePage.clickContinue();
 
-    await expect(page).toHaveURL("https://www.saucedemo.com/checkout-step-two.html");
+    await expect(page).toHaveURL("/checkout-step-two.html");
   });
 
   test("Verify subtotal + tax equals total amount", async () => {
@@ -40,6 +40,6 @@ test.describe("SauceDemo Checkout Step Two Tests", () => {
 
   test("Verify clicking Finish redirects to Checkout Complete page", async ({ page }) => {
     await checkoutStepTwoPage.clickFinish();
-    await expect(page).toHaveURL("https://www.saucedemo.com/checkout-complete.html");
+    await expect(page).toHaveURL("/checkout-complete.html");
   });
 });
