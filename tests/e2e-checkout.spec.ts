@@ -27,6 +27,7 @@ test.describe("SauceDemo End-to-End Checkout Workflow", () => {
     await expect(page).toHaveURL("https://www.saucedemo.com/cart.html");
 
     // Step 3: Verify item in cart & click Checkout
+    await cartPage.verifyCartPageLoaded();
     const itemQuantity = await cartPage.getCartItemCount();
     expect(itemQuantity).toBe(1);
     await cartPage.clickCheckout();

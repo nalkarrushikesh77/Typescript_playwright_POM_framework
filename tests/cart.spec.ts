@@ -25,9 +25,8 @@ test.describe("SauceDemo Cart Page Tests", () => {
     await expect(page).toHaveURL("https://www.saucedemo.com/cart.html");
     await cartPage.verifyCartPageLoaded();
     await cartPage.verifyItemInCart("Sauce Labs Backpack");
-    
     const count = await cartPage.getCartItemCount();
-    expect(count).toBe(5);
+    expect(count).toBe(1);
   });
 
   test("Verify removing an item from cart page removes it from DOM", async () => {
